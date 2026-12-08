@@ -1345,6 +1345,8 @@ def _handle_standard_rate_limiting(
     if _request:
         _request.ratelimit = ctx
 
+    logger.info("%s/%s for %s", ctx.current_count, ctx.remaining, ctx.key)
+
     if not ctx.allowed:
         if block:
             response = _create_rate_limit_response(
