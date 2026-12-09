@@ -45,6 +45,7 @@ from .utils import (
 )
 
 logger = logging.getLogger(__name__)
+LOGGER = logging.getLogger("nic_whois")
 
 
 def default_exception_handler(request: Any, exception: Exception) -> HttpResponse:
@@ -1346,6 +1347,8 @@ def _handle_standard_rate_limiting(
         _request.ratelimit = ctx
 
     logger.info("%s/%s for %s", ctx.current_count, ctx.remaining, ctx.key)
+    LOGGER.info("NIC: %s/%s for %s", ctx.current_count, ctx.remaining, ctx.key)
+    print("P-NIC: %s/%s for %s", ctx.current_count, ctx.remaining, ctx.key)
 
     if not ctx.allowed:
         if block:
